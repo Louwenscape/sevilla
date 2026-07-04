@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sevilla 2027 - De Ultieme Vriendenweekend Pitch (V3)</title>
+    <!-- Google Fonts voor die dikke display look en strakke body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #E76F51;      /* Diep Sevillaans terracota/oranje */
+            --secondary: #F4A261;    /* Warm goud/amber bierkleur */
+            --accent: #E9C46A;       /* Zonnig geel */
+            --beer-dark: #B5651D;    /* Donker amber */
+            --bg-light: #FFFDF9;     /* Zonnige off-white light mode */
+            --text-dark: #264653;     /* Donker marine/charcoal voor maximaal contrast */
+            --card-bg: #FFFFFF;
+            --border-radius: 16px;
+            --transition-speed: 0.35s;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* HEADER & HERO SECTION */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 50px 20px 45px 20px;
+            border-bottom-left-radius: var(--border-radius);
+            border-bottom-right-radius: var(--border-radius);
+            box-shadow: 0 6px 25px rgba(231, 111, 81, 0.25);
+            position: relative;
+        }
+
+        .logo-text {
+            font-family: 'Rubik Mono One', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+        }
+
+        header p {
+            font-size: 1.15rem;
+            font-weight: 700;
+            opacity: 0.95;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* NAVIGATIE (TABS STRUCTURE) */
+        nav {
+            display: flex;
+            justify-content: flex-start;
+            overflow-x: auto;
+            white-space: nowrap;
+            background: #ffffff;
+            margin: -25px 20px 30px 20px;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+            scrollbar-width: none; /* Firefox */
+        }
+
+        nav::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 14px 24px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+            margin-right: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            transition: transform var(--transition-speed);
+        }
+
+        .tab-btn:hover svg {
+            transform: scale(1.1);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(231, 111, 81, 0.35);
+        }
+
+        /* MAIN WRAPPER */
+        main {
+            padding: 0 20px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .tab-content {
+            display: none;
+            animation: slideUpFade var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ALGEMENE KOPPEN & KAARTEN */
+        h2 {
+            font-weight: 800;
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 8px;
+        }
+
+        h2 svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+            border: 1px solid rgba(244, 162, 97, 0.18);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(244, 162, 97, 0.12), rgba(233, 196, 106, 0.18));
+            border-left: 6px solid var(--accent);
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        /* COUNTDOWN TIMER STYLING */
+        .countdown-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .countdown-box {
+            background: var(--text-dark);
+            color: white;
+            padding: 12px 6px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .countdown-box .num {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+            line-height: 1.2;
+        }
+
+        .countdown-box .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            opacity: 0.85;
+            letter-spacing: 0.5px;
+        }
+
+        /* LIVE CALCULATOR STYLING */
+        .budget-table {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .budget-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px dashed rgba(38, 70, 83, 0.15);
+        }
+
+        .budget-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .budget-row span {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .budget-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 18px;
+            margin-top: 15px;
+            border-top: 4px solid var(--secondary);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .calc-input {
+            width: 70px;
+            padding: 6px 8px;
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background-color: #FFF;
+            outline: none;
+            transition: border-color var(--transition-speed);
+        }
+
+        .calc-input:focus {
+            border-color: var(--primary);
+        }
+
+        /* UNIVERSAL ACCORDION SYSTEM (DAGEN, PUBS, CULTUUR) */
+        .accordion-item {
+            background: #ffffff;
+            border-radius: var(--border-radius);
+            margin-bottom: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            overflow: hidden;
+            border: 1px solid rgba(244, 162, 97, 0.15);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .accordion-item.open {
+            border-color: var(--secondary);
+            box-shadow: 0 6px 20px rgba(244, 162, 97, 0.1);
+        }
+
+        .accordion-header {
+            background: white;
+            padding: 20px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background var(--transition-speed);
+        }
+
+        .accordion-header:hover {
+            background: rgba(244, 162, 97, 0.05);
+        }
+
+        .accordion-header .title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .accordion-icon {
+            transition: transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+            width: 22px;
+            height: 22px;
+            fill: var(--text-dark);
+            flex-shrink: 0;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+            background: #FCFAF5;
+        }
+
+        .accordion-body {
+            padding: 24px 20px;
+            border-top: 1px solid rgba(244, 162, 97, 0.12);
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+            fill: var(--primary);
+        }
+
+        /* TIMELINE DESIGN (DAGPROGRAMMA) */
+        .timeline-container {
+            margin-top: 5px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 32px;
+            margin-bottom: 24px;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+            border-left: 3px solid transparent;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 0 4px #ffffff;
+        }
+
+        .time {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item p {
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        /* PUB DETAILS & SPECIFIEKE ACCORDIONS */
+        .pub-accordion {
+            border-left: 6px solid #239a55; /* Groene Ierse accent-lijn */
+        }
+        
+        .pub-accordion.open {
+            border-color: #239a55;
+        }
+
+        .location-badge {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1b733f;
+            background: rgba(35, 154, 85, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .stars {
+            color: #ffc107;
+            margin: 10px 0 6px 0;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            font-style: italic;
+            font-size: 0.92rem;
+            color: #3d4a52;
+            background: #FFFFFF;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-top: 14px;
+            border-left: 4px solid var(--accent);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.01);
+        }
+
+        .pub-details {
+            font-size: 0.95rem;
+            margin-top: 10px;
+            color: #2b3a42;
+        }
+
+        /* CULTUUR DETAILS & SPECIFIEKE ACCORDIONS */
+        .cultuur-accordion {
+            border-left: 6px solid #2a9d8f; /* Blauw-groen cultuur-accent */
+        }
+
+        .cultuur-accordion.open {
+            border-color: #2a9d8f;
+        }
+
+        .fact-icon-container {
+            background: var(--accent);
+            padding: 8px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+        }
+
+        .fact-icon-container svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--text-dark);
+        }
+
+        .cultuur-text {
+            font-size: 0.95rem;
+            color: #2d3748;
+            text-align: justify;
+        }
+
+        .cultuur-text p {
+            margin-bottom: 10px;
+        }
+        .cultuur-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* FOOTER BRANDING */
+        .info-footer {
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.65;
+            margin-top: 45px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / HERO -->
+    <header>
+        <div class="logo-text">Sevilla 2027</div>
+        <p>☀️ ZON • 🍻 BIER • 🏛️ CULTUUR</p>
+    </header>
+
+    <!-- TAB NAVIGATIE (TABS MET ICONS) -->
+    <nav>
+        <button class="tab-btn active" onclick="openTab(event, 'home')">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> Home
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'kosten')">
+            <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5 0.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg> Vlucht & Kosten
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'hotel')">
+            <svg viewBox="0 0 24 24"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg> Het Paleis
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'pubs')">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L12 15v5c0 .55.45 1 1 1s1-.45 1-1v-5.17l1.17 1.17c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L14.41 12H17c.55 0 1-.45 1-1s-.45-1-1-1h-3.17l1.76-1.76c.39-.39.39-1.02 0-1.41-.39-.39-1.02-.39-1.41 0L12 8.17V4c0-.55-.45-1-1-1s-1 .45-1 1v4.17L8.24 6.41c-.39-.39-1.02-.39-1.41 0-.39.39-.39 1.02 0 1.41L8.59 9.58 4.47 5.47c-.32-.32-.77-.47-1.21-.38C3.1 5.37 3 5.67 3 6v6c0 4.08 3.05 7.44 7 7.93v2.07c0 .55.45 1 1 1s1-.45 1-1v-2.07z"/></svg> Pub Crawl
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'cultuur')">
+            <svg viewBox="0 0 24 24"><path d="M12 11.55C9.64 9.35 6.48 8 3 8v11c3.48 0 6.64 1.35 9 3.55 2.36-2.2 5.52-3.55 9-3.55V8c-3.48 0-6.64 1.35-9 3.55zM12 2c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3z"/></svg> Cultuur
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'programma')">
+            <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg> Programma
+        </button>
+    </nav>
+
+    <!-- MAIN INTERACTIVE CONTENT AREA -->
+    <main>
+
+        <!-- TAB: HOME -->
+        <section id="home" class="tab-content active">
+            <h2>
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99zM13 16h-2v2h2v-2zm0-6h-2v4h2v-4z"/></svg>
+                Operatie Cerveza: Het Ultieme Voorstel
+            </h2>
+            <div class="card">
+                <p style="font-size: 1.05rem; margin-bottom: 12px;">Mannen, luister goed. Eind maart 2027 ruilen we de Nederlandse bewolking in voor de schroeide Spaanse zon. Slap geouwehoer, gewoon 3 dagen lang maximaal genieten met woordgrapjes.</p>
+                <p style="margin-bottom: 12px;"><strong>Het plan is waterdicht:</strong> 6 personen, een toplocatie midden in Sevilla, ijskoude bieren, serieuze historische verhalen voor de broodnodige diepgang, en een onvergetelijke sfeer.</p>
+                <p>Gebruik de knoppen hierboven om door de complete blauwdruk van onze trip te navigeren. Elk topic klapt soepel open voor alle diepe details. Dit kan niet geweigerd worden.</p>
+            </div>
+
+            <div class="card">
+                <h3 style="display: flex; align-items: center; gap: 8px;">
+                    <svg style="width:22px; height:22px; fill:var(--primary);" viewBox="0 0 24 24"><path d="M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39L6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l5.25 3.15.75-1.23-4.5-2.67V8zM12 4c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7z"/></svg>
+                    Aftellen tot Vertrek (Eind Maart 2027)
+                </h3>
+                <p style="font-size: 0.85rem; color:#555;">Gecalculeerd tot de vroege ochtendvlucht van vrijdag 26 maart 2027:</p>
+                <div class="countdown-container">
+                    <div class="countdown-box"><span class="num" id="days">00</span><span class="label">Dagen</span></div>
+                    <div class="countdown-box"><span class="num" id="hours">00</span><span class="label">Uur</span></div>
+                    <div class="countdown-box"><span class="num" id="minutes">00</span><span class="label">Min</span></div>
+                    <div class="countdown-box"><span class="num" id="seconds">00</span><span class="label">Sec</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: VLUCHT & KOSTEN -->
+        <section id="kosten" class="tab-content">
+            <h2>
+                <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L14 19v-5.5l8 2.5z"/></svg>
+                Logistiek & Live Budget Calculator
+            </h2>
+            <div class="card">
+                <h3>Vliegreis Indicatie (Low Cost)</h3>
+                <p style="font-size: 0.92rem; color: #444; margin-bottom: 12px;">We vliegen comfortabel en voordelig vanaf <strong>Schiphol</strong> direct op Sevilla Airport met een low-cost airline zoals Transavia of Ryanair. De perfecte tijden: vrijdag vroeg heen, zondagavond laat terug voor maximale weekendbenutting.</p>
+                <div class="highlight-box">
+                    <strong>Verwachte ticketprijs retour:</strong> ca. €140,- per persoon.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Interactieve Bier & Reis-calculator</h3>
+                <p style="font-size: 0.88rem; color: #555; margin-bottom: 15px;">Vul hieronder in hoeveel biertjes je p.p. per dag verwacht te drinken. De website past het totale kostenoverzicht direct live voor je aan!</p>
+                
+                <div class="budget-table">
+                    <div class="budget-row">
+                        <span>✈️ Retourvlucht Schiphol - Sevilla</span>
+                        <strong>€140,-</strong>
+                    </div>
+                    <div class="budget-row">
+                        <span>🏨 Middenklasse verblijf (2 nachten, centrum)</span>
+                        <strong>€110,-</strong>
+                    </div>
+                    <div class="budget-row">
+                        <span>🍔 Eten & Authentieke Tapas budget</span>
+                        <strong>€80,-</strong>
+                    </div>
+                    <div class="budget-row">
+                        <span>🍺 Gemiddelde prijs bier (Caña / Pint)</span>
+                        <strong>€3,50</strong>
+                    </div>
+                    <div class="budget-row">
+                        <span>🍻 Verwacht aantal bieren p.p. per dag:</span>
+                        <input type="number" id="beer-count" class="calc-input" value="10" min="0" oninput="calculateBudget()">
+                    </div>
+                </div>
+
+                <div class="budget-total">
+                    <span>Totaal p.p. indicatie:</span>
+                    <span id="total-price" style="color: var(--primary); font-weight: 800;">€435,-</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: HET PALEIS (HOTEL) -->
+        <section id="hotel" class="tab-content">
+            <h2>
+                <svg viewBox="0 0 24 24"><path d="M12 3L4 9v12h16V9l-8-6zm6 16H6v-9l6-4.5 6 4.5v9z"/></svg>
+                Het Paleis (Ons Middenklasse Verblijf)
+            </h2>
+            <div class="card">
+                <h3>Strategisch Gekozen Comfort</h3>
+                <div class="highlight-box">
+                    <strong>Totale hotelkosten indicatie:</strong> ca. €110,- per persoon voor het volledige weekend.
+                </div>
+                <p style="margin-bottom: 12px;">Ge Geen ranzig hostel waar we met vreemden op een zaal liggen, maar een loeistrak en comfortabel middenklasse hotel of groot gedeeld appartement exclusief voor onze groep van 6 man.</p>
+                
+                <p style="font-weight: 800; color: var(--primary); font-size: 1.2rem; text-align: center; margin: 22px 0; background: rgba(231,111,81,0.06); padding: 12px; border-radius: 8px;">
+                    📍 OP LOOPAFSTAND VAN HET HISTORISCHE CENTRUM!
+                </p>
+                
+                <p style="font-size: 0.95rem;">Dit betekent concreet: nul euro uitgeven aan dure nacht-taxi's, geen ingewikkelde discussies met Spaanse buschauffeurs, en niet verdwalen in verre buitenwijken. Vanuit de kroeg of de Irish pub loop je in één rechte, vloeiende streep direct door naar je bed.</p>
+            </div>
+        </section>
+
+        <!-- TAB: IRISH PUB CRAWL -->
+        <section id="pubs" class="tab-content">
+            <h2>
+                <svg viewBox="0 0 24 24"><path d="M12 2c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L12 15v5c0 .55.45 1 1 1s1-.45 1-1v-5.17l1.17 1.17c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L14.41 12H17c.55 0 1-.45 1-1s-.45-1-1-1h-3.17l1.76-1.76c.39-.39.39-1.02 0-1.41-.39-.39-1.02-.39-1.41 0L12 8.17V4c0-.55-.45-1-1-1s-1 .45-1 1v4.17L8.24 6.41c-.39-.39-1.02-.39-1.41 0-.39.39-.39 1.02 0 1.41L8.59 9.58 4.47 5.47c-.32-.32-.77-.47-1.21-.38C3.1 5.37 3 5.67 3 6v6c0 4.08 3.05 7.44 7 7.93v2.07c0 .55.45 1 1 1s1-.45 1-1v-2.07z"/></svg>
+                De Geselecteerde Irish Pub Top 3
+            </h2>
+            <p style="font-size: 0.92rem; color: #555; margin-bottom: 20px;">Een cruciaal onderdeel van de pitch. Geselecteerd op basis van sfeer, bierkwaliteit en terrasligging. Klik op een pub om de details en locaties uit te vouwen:</p>
+
+            <!-- PUB 1 -->
+            <div class="accordion-item pub-accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="title-wrapper">
+                        <span>🍀 1. Flaherty's Irish Pub</span>
+                    </div>
+                    <svg class="accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="location-badge">
+                            <svg style="width:14px; height:14px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Calle Alemanes, 7 (Pal naast de gigantische Kathedraal)
+                        </div>
+                        <div class="stars">⭐⭐⭐⭐★ <span style="font-size: 0.85rem; color:#666; font-weight:600;">(4.3 / 5)</span></div>
+                        <p class="pub-details">De absolute toplocatie van Sevilla. Deze gigantische, sfeervolle Ierse kroeg bevindt zich pal tegenover de muren van de historische kathedraal. Het grote buitenterras ligt perfect gesitueerd in de middagzon.</p>
+                        <p class="pub-details">Binnen tref je een schitterende traditionele houten bar, pooltafels en uiterst vriendelijk barpersoneel dat de Guinness loepzuiver tapt. De ultieme plek om na een wandeling direct neer te strijken.</p>
+                        <p class="review-text">"Heerlijk koud bier, de brandende zon op je bol en een perfect uitzicht op de eeuwenoude kathedraal zonder dat je er daadwerkelijk een stap voor hoeft te lopen. Geniaal."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PUB 2 -->
+            <div class="accordion-item pub-accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="title-wrapper">
+                        <span>⚽ 2. The Merchant Seville</span>
+                    </div>
+                    <svg class="accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="location-badge">
+                            <svg style="width:14px; height:14px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Calle Canalejas, 12 (Centrum / El Arenal grens)
+                        </div>
+                        <div class="stars">⭐⭐⭐⭐⭐ <span style="font-size: 0.85rem; color:#666; font-weight:600;">(4.6 / 5)</span></div>
+                        <p class="pub-details">De onbetwiste sporttempel van Sevilla. Deze pub wordt gerund door rasechte Ieren, wat direct te merken is aan de perfect gekoelde tapinstallaties en het stevige, authentieke pub-food (giga burgers, goede steaks en fish & chips).</p>
+                        <p class="pub-details">De absolute troef van The Merchant is de muurvullende opstelling van scherpe HD-schermen. Ze zenden hier tegelijkertijd Premier League, Champions League, Formule 1 en grote rugbywedstrijden uit. Een extreem levendige sfeer gegarandeerd.</p>
+                        <p class="review-text">"De sfeer tijdens is hier ongekend. Schermen overal waar je kijkt, ijskoud speciaalbier op de tap en de burgers leggen de perfecte bodem."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PUB 3 -->
+            <div class="accordion-item pub-accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="title-wrapper">
+                        <span>🎯 3. O'Neill's Irish Pub</span>
+                    </div>
+                    <svg class="accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="location-badge">
+                            <svg style="width:14px; height:14px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Calle Adriano, 34 (Vlakbij de Plaza de Toros)
+                        </div>
+                        <div class="stars">⭐⭐⭐⭐★ <span style="font-size: 0.85rem; color:#666; font-weight:600;">(4.2 / 5)</span></div>
+                        <p class="pub-details">Dit is met recht een legendarische locatie te noemen: O'Neill's is officieel de allerovergrootste Ierse pub van heel Spanje! Gelegen in de karakteristieke wijk El Arenal, op steenworp afstand van de Guadalquivir-rivier.</p>
+                        <p class="pub-details">Het pand is waanzinnig groot, telt meerdere verdiepingen en kamers die volledig authentiek zijn opgebouwd met zwaar donker hout en iers antiek. In de late avonduren transformeren ze de boel hier vaak tot een gezellige feestkroeg met livemuziek.</p>
+                        <p class="review-text">"Het pand is een doolhof van gezelligheid. Het bier stroomt hier sneller dan de lokale rivier en de sfeer in de avond is perfect om de nacht stevig in te luiden."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: CULTUUR & FEITJES -->
+        <section id="cultuur" class="tab-content">
+            <h2>
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                Serieuze Historische Feiten
+            </h2>
+            <p style="font-size: 0.92rem; color: #555; margin-bottom: 20px;">Mochten we onverhoopt de diepte in moeten gaan tijdens het weekend, gebruik dan deze waterdichte, historisch correcte cultuurfeitjes om indruk te maken. Klik om open te vouwen:</p>
+
+            <!-- CULTUUR 1 -->
+            <div class="accordion-item cultuur-accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="title-wrapper">
+                        <div class="fact-icon-container"><svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99z"/></svg></div>
+                        <span>⛪ De Grootste Gotische Kathedraal</span>
+                    </div>
+                    <svg class="accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body class cultuur-text">
+                        <p>De <strong>Catedral de Santa María de la Sede</strong> in Sevilla is qua totaal volume de allergrootste gotische kathedraal ter wereld en tevens het op twee na grootste kerkgebouw ter wereld. Het monument staat op de UNESCO Werelderfgoedlijst.</p>
+                        <p>De bouw begon in 1401 over de fundamenten van de grote 12e-eeuwse Almohaden-moskee, nadat de christenen de stad heroverden tijdens de Reconquista. Binnenin vind je het grootste en meest extravagante gouden altaarstuk (Retablo Mayor) uit de christelijke geschiedenis, dat decennia kostte om te snijden.</p>
+                        <p>Bovendien is dit de officiële definitieve rustplaats van de wereldberoemde ontdekkingsreiziger <strong>Christoffel Columbus</strong>. Zijn monumentale praalgraf wordt met trots gedragen door vier gigantische herauten die de historische koninkrijken van Spanje symboliseren: Castilië, León, Aragón en Navarra.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CULTUUR 2 -->
+            <div class="accordion-item cultuur-accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="title-wrapper">
+                        <div class="fact-icon-container"><svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zm-2 12H4v-2h6v2zm0-4H4v-2h6v2zm0-4H4V9h6v2zm10 8h-8v-2h8v2zm0-4h-8v-2h8v2zm0-4h-8V9h8v2z"/></svg></div>
+                        <span>🏰 Het Koninklijke Real Alcázar</span>
+                    </div>
+                    <svg class="accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body cultuur-text">
+                        <p>Het <strong>Real Alcázar van Sevilla</strong> is een adembenemend koninklijk paleiscomplex en draagt de prestigieuze titel van het oudste koninklijke paleis in Europa dat *vandaag de dag nog steeds* als zodanig actief in gebruik is. Wanneer de Spaanse koning en koningin Sevilla bezoeken, verblijven zij officieel in de afgesloten bovenvertrekken van dit complex.</p>
+                        <p>Het paleis is het absolute schoolvoorbeeld van de unieke <strong>Mudéjar-architectuur</strong> op het Iberisch schiereiland. Dit is een geraffineerde bouwstijl waarin Moorse (islamitische) vakmanschap, geometrische mozaïeken en Arabische kalligrafie naadloos samensmelten met christelijke gotische en renaissance elementen.</p>
+                        <p>Voor de liefhebbers van popcultuur: de uitgestrekte, weelderige paleistuinen met hun verborgen fonteinen en labyrinten deden dienst als de officiële filmset voor de 'Water Gardens of Dorne' in de hitserie <em>Game of Thrones</em>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CULTUUR 3 -->
+            <div class="accordion-item cultuur-accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="title-wrapper">
+                        <div class="fact-icon-container"><svg viewBox="0 0 24 24"><path d="M12 2c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l2.79-2.79C10.09 18.71 11.03 19 12 19c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg></div>
+                        <span>🍊 De 40.000 Bittere Sinaasappels</span>
+                    </div>
+                    <svg class="accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body cultuur-text">
+                        <p>Sevilla heeft een unieke visuele eigenschap: de stad telt verspreid over haar pleinen en straten meer dan <strong>40.000 sinaasappelbomen</strong> (Naranjos). Wanneer de bomen aan het begin van de lente gelijktijdig in bloei schieten, verspreidt er zich een intense, zoete geur van bloesem, lokaal bekend als <em>Azahar</em>, door de gehele stad.</p>
+                        <p>Een cruciale waarschuwing voor de crew: pluk ze absoluut niet zomaar van de bomen om op te eten! Deze specifieke variant, de Sevilla-sinaasappel, is extreem zuur en bitter door een overschot aan essentiële oliën in de schil en het vruchtvlees.</p>
+                        <p>De Moren introduceerden de bomen oorspronkelijk in de 10e eeuw vanwege de schaduw, de frisse geur en om er medicijnen en parfum van te maken. Tegenwoordig worden de tienduizenden kilo's geoogste sinaasappels massaal geëxporteerd naar het Verenigd Koninkrijk. De Britten gebruiken de bitterheid namelijk als het basisingrediënt voor hun wereldberoemde, traditionele Engelse sinaasappelmarmelade.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: DAGPROGRAMMA -->
+        <section id="programma" class="tab-content">
+            <h2>
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm-.01 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg>
+                Het Geplande Draaiboek
+            </h2>
+            <p style="font-size: 0.92rem; color: #555; margin-bottom: 20px;">Het complete reisschema van vrijdag tot en met zondag. Klik op een specifieke dag om de volledige planning soepel uit te klappen:</p>
+
+            <!-- VRIJDAG -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="title-wrapper">
+                        <span>✈️ Vrijdag: De Invasie & Eerste Terras</span>
+                    </div>
+                    <svg class="accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body timeline-container">
+                        <div class="timeline-item">
+                            <span class="time">Vroege Ochtend - Verzamelen Schiphol</span>
+                            <p>De hele crew verzamelt op Schiphol Airport. Bagage inleveren, door de security en direct koers zetten naar de gate bar voor het eerste, verplichte vliegveldbier (BVO'tje) van de reis.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">Middag - Inchecken in 'Het Paleis'</span>
+                            <p>We landen op Sevilla Airport! We pakken een snelle groeps-transfer naar ons centraal gelegen hotel. Koffers droppen, zonnebril op, korte broek aan en direct de straat op.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">16:00 uur - De Officiële Aftrap bij Flaherty's</span>
+                            <p>We marcheren rechtstreeks naar het zonovergoten terras van <strong>Flaherty's Irish Pub</strong>, direct naast de kathedraal. De eerste grote ijskoude pints worden besteld en het weekend is officieel begonnen.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">Avond - Tapas-Invasie in Santa Cruz</span>
+                            <p>Zodra de avond valt, duiken we de smalle, historische stegen van de Joodse wijk Santa Cruz in. We claimen een tafel bij een authentieke Spaanse bodega en bestellen onbeperkt Iberische ham, patatas bravas en lokale bieren.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ZATERDAG -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="title-wrapper">
+                        <span>🏛️ Zaterdag: Cultuur</span>
+                    </div>
+                    <svg class="accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body timeline-container">
+                        <div class="timeline-item">
+                            <span class="time">10:00 uur - Katerherstel & Giga Pleinen</span>
+                            <p>De katers worden weggewerkt met sterke Spaanse espresso's (café con leche). Vervolgens pakken we onze verplichte cultuurpunten met een stevige wandeling over het indrukwekkende, halfronde <strong>Plaza de España</strong>.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">13:30 uur - De Uitgebreide Bodega Lunch</span>
+                            <p>We strijken neer bij een traditionele Spaanse tapasbar op een sfeervol plein. We genieten van de brandende zon en bestellen ijskoude fluitjes bier (Cañas) om de dorst te lessen.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">16:00 uur - Live Schermen bij The Merchant</span>
+                            <p>Tijd voor serieus werk. We begeven ons naar <strong>The Merchant Seville</strong>. We claimen een strategische plek voor de grote HD-schermen om onder het genot van perfect getapte pints live topvoetbal of rugby te kijken.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">Nacht - Het Bruisende Nachtleven</span>
+                            <p>Na een goede avondmaaltijd storten we ons volledig in het nachtleven van Sevilla. We verkennen de bars langs de Guadalquivir-rivier of feesten tussen de locals in de hippe wijk Alameda de Hércules.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ZONDAG -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="title-wrapper">
+                        <span>🔄 Zondag: De Wederopstanding & Finale</span>
+                    </div>
+                    <svg class="accordion-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body timeline-container">
+                        <div class="timeline-item">
+                            <span class="time">10:30 uur - De Churros Redding</span>
+                            <p>Rustig uitchecken in ons hotel. We sprinten direct naar een lokale churreria voor een gigantische portie vette, warme Churros gedoopt in dikke gesmolten chocolade. Dé ultieme methode om de magen definitief te herstellen.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">Middag - De Finale bij O'Neill's</span>
+                            <p>We halen souvenirs voor het thuisfront en sluiten de reis in stijl af in de grootste Ierse pub van Spanje: <strong>O'Neill's Irish Pub</strong>. We proosten met een laatste ronde op een episch weekend.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">Eind Middag - Terugreis Schiphol</span>
+                            <p>Groepstransfer terug naar Sevilla Airport. We stappen aan boord van onze vlucht terug naar Schiphol, vermoeid maar gegarandeerd vol legendarische verhalen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="info-footer">
+        Sevilla 2027 Pitch Website • Gebouwd voor de Crew • Alle Rechten Gereserveerd 🍻
+    </div>
+
+    <!-- JAVASCRIPT LOGICA VOOR ENTHOUSIASTE INTERACTIE -->
+    <script>
+        // 1. INTERACTIEF TABS SYSTEEM
+        function openTab(evt, tabId) {
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+
+            const tabButtons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+
+            // Scroll vloeiend terug naar boven bij tab-wissel
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 2. UNIVERSEEL ACCORDEON SYSTEEM (STRENG EN GECALCULEERD)
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const content = header.nextElementSibling;
+            
+            if (item.classList.contains("open")) {
+                content.style.maxHeight = null;
+                item.classList.remove("open");
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                item.classList.add("open");
+            }
+        }
+
+        // 3. LIVE BUDGET CALCULATOR LOGICA
+        function calculateBudget() {
+            const beerPrice = 3.50;
+            const flightCost = 140;
+            const hotelCost = 110;
+            const foodCost = 80;
+            const daysCount = 3;
+
+            const beerInput = document.getElementById("beer-count").value;
+            const totalBeers = Math.max(0, parseInt(beerInput) || 0) * daysCount;
+            const beerTotalCost = totalBeers * beerPrice;
+
+            const finalTotal = flightCost + hotelCost + foodCost + beerTotalCost;
+            document.getElementById("total-price").innerText = "€" + finalTotal + ",-";
+        }
+
+        // 4. LIVE COUNTDOWN TIMER LOGICA (Placeholder: 26 maart 2027 vroege ochtend)
+        const targetDate = new Date("March 26, 2027 06:00:00").getTime();
+
+        const countdownInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }, 1000);
+        
+        // Eerste budget berekening bij laden pagina
+        calculateBudget();
+    </script>
+</body>
+</html>
